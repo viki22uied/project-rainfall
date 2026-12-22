@@ -16,7 +16,14 @@ Every query is **role-filtered before it reaches any AI/LLM call** and **logged 
 | 2 | **MO Clustering** | Links **unsolved** cases by behavioral signature (entry method, weapon, target, time, geographic spread) — no named suspect needed. | **F1 0.98**; recovers all 3 hidden serial patterns, each cross-jurisdiction |
 | 3 | **Court-Admissible Evidence Chain** | Hash-stamps every AI output at generation and auto-drafts a **BSA 2023 Section 63** electronic-evidence certificate (SHA-256 + chain of custody + dual sign-off). | tamper-evident, verifiable |
 
-Supporting features: offender **risk scoring** (explainable factors), crime **forecasting / early warning**, **socio-demographic** correlation, investigator **decision support** (similar-case lookup), **explainability** envelopes on every output, and **encrypted conversation export**.
+Other features:
+
+- Offender **risk scores** that show their factors
+- Crime **forecasts** and early warnings
+- **Socio-demographic** correlation
+- **Decision support** that finds similar cases
+- An **explanation** with every output
+- **Encrypted export** of conversations
 
 ---
 
@@ -46,7 +53,7 @@ docs/                          PRD + Phase-1 schema spec
 data/import/                   generated import CSVs (git-ignored)
 ```
 
-**Data Store**: 11 tables (Districts, Stations, Users, Cases, Persons, CasePersons, AuditLog, EntityMatches, MoClusters, EvalGroundTruth, EvidenceRecords). The `_GROUND_TRUTH` answer keys live in the held-out `EvalGroundTruth` table, which **no user role can read** — so accuracy is measured honestly and the ML never "cheats". `AuditLog` is append-only (Insert+Select; Update/Delete revoked) plus hash-chained for tamper-evidence even against admin scope.
+**Data Store**: 11 tables (Districts, Stations, Users, Cases, Persons, CasePersons, AuditLog, EntityMatches, MoClusters, EvalGroundTruth, EvidenceRecords). The `_GROUND_TRUTH` answer keys are in the separate `EvalGroundTruth` table. **No user role can read it**, so the ML never sees the answers. `AuditLog` is append-only (Insert+Select; Update/Delete revoked) plus hash-chained for tamper-evidence even against admin scope.
 
 ---
 
@@ -90,7 +97,7 @@ catalyst ds:import data/import/<table>.csv --table <Table> --dc in
 
 ## Known blocker
 
-The AppSail Python services deploy successfully but the container returns `Execution failed — check startup command or port`, reproducible even with a minimal bare-Flask app matching Catalyst's own guide. Bisected to a platform/console-side issue (not the code or dependencies). The ML logic is fully validated locally via the `eval_local.py` scripts. See `appsail/DEPLOY_NOTES.md`.
+The AppSail Python services deploy, but the container returns `Execution failed — check startup command or port`. A minimal Flask app from Catalyst's own guide has the same error. Bisected to a platform/console-side issue (not the code or dependencies). The ML logic is fully validated locally via the `eval_local.py` scripts. See `appsail/DEPLOY_NOTES.md`.
 
 ---
 
