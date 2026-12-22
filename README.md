@@ -52,7 +52,7 @@ data/import/                   generated import CSVs (git-ignored)
 
 ## Running it
 
-**Tests (40 across 6 suites, all passing):**
+**Tests (58 across 6 suites, all passing):**
 ```bash
 # Node
 cd functions/rainfall-node-api && node --test
